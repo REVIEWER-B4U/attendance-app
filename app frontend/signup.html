@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up with Aurora Background</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: "Poppins", sans-serif; }
+
+    body {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #0f0c29;
+      overflow: hidden;
+      color: white;
+      transition: background 0.6s, color 0.6s;
+    }
+
+    .aurora { position: absolute; width: 100%; height: 100%; overflow: hidden; z-index: -1; }
+    .aurora span {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.5;
+      animation: float 10s infinite ease-in-out alternate;
+    }
+    .aurora span:nth-child(1) { background: #ff0080; top: -100px; left: -100px; animation-delay: 0s; }
+    .aurora span:nth-child(2) { background: #7928ca; top: 200px; right: -200px; animation-delay: 2s; }
+    .aurora span:nth-child(3) { background: #2afadf; bottom: -150px; left: 50px; animation-delay: 4s; }
+
+    @keyframes float { 0% { transform: translateY(0px) translateX(0px);} 100% { transform: translateY(-50px) translateX(50px);} }
+
+    .container {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 40px;
+      width: 350px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      z-index: 10;
+    }
+
+    .container h2 { margin-bottom: 20px; font-size: 26px; font-weight: 600; }
+
+    .input-box { margin-bottom: 20px; text-align: left; }
+    .input-box label { display: block; font-size: 14px; margin-bottom: 6px; color: #ddd; }
+    .input-box input {
+      width: 100%; padding: 12px; border: none; outline: none;
+      border-radius: 10px; font-size: 14px;
+    }
+
+    button {
+      width: 100%; padding: 12px; border: none; outline: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff; font-size: 16px; cursor: pointer; transition: 0.3s;
+    }
+    button:hover { background: linear-gradient(135deg, #2575fc, #6a11cb); }
+
+    p { margin-top: 15px; font-size: 14px; }
+    p a { color: #4facfe; text-decoration: none; }
+    p a:hover { text-decoration: underline; }
+
+    body.bw { background: #111; color: #f1f1f1; }
+    body.bw .container { background: #222; }
+    body.bw button { background: #555; }
+    body.bw button:hover { background: #333; }
+  </style>
+</head>
+<body>
+  <div class="aurora">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="container">
+    <h2>Sign Up</h2>
+    <form>
+      <div class="input-box">
+        <label>Full Name</label>
+        <input type="text" placeholder="Enter your name" required>
+      </div>
+      <div class="input-box">
+        <label>Email</label>
+        <input type="email" placeholder="Enter your email" required>
+      </div>
+      <div class="input-box">
+        <label>Password</label>
+        <input type="password" placeholder="Create a password" required>
+      </div>
+      <button type="submit">Sign Up</button>
+      <p>Already have an account? <a href="login.html">Login</a></p>
+    </form>
+    <button style="margin-top:15px;" onclick="toggleTheme()">Toggle Theme</button>
+  </div>
+
+  <script>
+    function toggleTheme() {
+      document.body.classList.toggle("bw");
+    }
+  </script>
+</body>
+</html>
